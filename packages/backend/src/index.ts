@@ -20,6 +20,7 @@ import {
   coreServices,
   createBackendFeatureLoader,
 } from '@backstage/backend-plugin-api';
+import { apiKeysTokenHandlerDecorator } from '@internal/plugin-api-keys-backend';
 
 const backend = createBackend();
 
@@ -72,6 +73,12 @@ backend.add(searchLoader);
 backend.add(import('@backstage/plugin-techdocs-backend'));
 backend.add(import('@backstage/plugin-signals-backend'));
 backend.add(import('@backstage/plugin-notifications-backend'));
+
+// User-owned API keys, plus the auth decorator that teaches every plugin's auth
+// service to accept the tokens minted by the api-keys exchange endpoint.
+backend.add(import('@internal/plugin-api-keys-backend'));
+backend.add(apiKeysTokenHandlerDecorator);
+
 backend.add(rootSystemMetadataServiceFactory);
 
 backend.add(import('@backstage/plugin-events-backend-module-google-pubsub'));

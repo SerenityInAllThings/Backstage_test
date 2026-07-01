@@ -32,6 +32,7 @@ import { NavContentBlueprint } from '@backstage/plugin-app-react';
 import { SidebarSearchModal } from '@backstage/plugin-search';
 import { NotificationsSidebarItem } from '@backstage/plugin-notifications';
 import { UserSettingsSignInAvatar } from '@backstage/plugin-user-settings';
+import { ApiKeysNavGate } from '@internal/plugin-api-keys';
 import { makeStyles } from '@material-ui/core/styles';
 
 const useSidebarLogoStyles = makeStyles({
@@ -121,6 +122,9 @@ export const appModuleNav = createFrontendModule({
               <SidebarGroup label="Menu" icon={<MenuIcon />}>
                 {nav.take('page:catalog')}
                 {nav.take('page:scaffolder')}
+                {/* Gated behind apiKeys.allowedGroups; taken explicitly so it
+                    is not also rendered ungated by nav.rest() below. */}
+                <ApiKeysNavGate>{nav.take('page:api-keys')}</ApiKeysNavGate>
                 <SidebarDivider />
                 <SidebarScrollWrapper>
                   {nav.rest({ sortBy: 'title' })}

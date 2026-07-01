@@ -451,3 +451,14 @@ devTools:
   scheduledTasks:
     plugins:
       - catalog
+
+apiKeys:
+  # Groups allowed to manage API keys. Omit or leave empty to allow everyone.
+  allowedGroups:
+    - group:default/team-a
+  # Maximum active keys per user (defaults to 3).
+  # maxKeysPerUser: 3
+  tokenSigning:
+    # Shared HMAC secret used to sign exchanged tokens and verify them in the
+    # auth decorator. Required for the /api/api-keys/token exchange endpoint.
+    secret: ${API_KEYS_TOKEN_SECRET}
