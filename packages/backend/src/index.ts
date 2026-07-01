@@ -16,10 +16,13 @@
 
 import { createBackend } from '@backstage/backend-defaults';
 import { rootSystemMetadataServiceFactory } from '@backstage/backend-defaults/alpha';
+import { rootHttpRouterServiceFactory } from '@backstage/backend-defaults/rootHttpRouter';
 import {
   coreServices,
   createBackendFeatureLoader,
 } from '@backstage/backend-plugin-api';
+import { apiKeyExternalTokenHandler } from '@internal/plugin-api-keys-backend';
+import { createApiKeyUsageMiddleware } from '@internal/plugin-api-keys-admin-backend';
 
 const backend = createBackend();
 
@@ -76,4 +79,30 @@ backend.add(rootSystemMetadataServiceFactory);
 
 backend.add(import('@backstage/plugin-events-backend-module-google-pubsub'));
 backend.add(import('@backstage/plugin-mcp-actions-backend'));
+
+// API keys: programmatic authentication + usage administration.
+// Override the root HTTP router so the usage middleware is the first layer,
+// observing requests to every plugin before they reach the plugin routers.
+backend.add(
+  rootHttpRouterServiceFactory({
+    configure(context) {
+      context.app.use(
+        createApiKeyUsageMiddleware({
+          signingSecret: context.config.getOptionalString(
+            'apiKeys.token.signingSecret',
+          ),
+          logger: context.logger,
+          maxBodyBytes: context.config.getOptionalNumber(
+            'apiKeysAdmin.usage.maxBodyBytes',
+          ),
+        }),
+      );
+      context.applyDefaults();
+    },
+  }),
+);
+backend.add(apiKeyExternalTokenHandler);
+backend.add(import('@internal/plugin-api-keys-backend'));
+backend.add(import('@internal/plugin-api-keys-admin-backend'));
+
 backend.start();

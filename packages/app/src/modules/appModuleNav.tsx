@@ -31,6 +31,8 @@ import { createFrontendModule } from '@backstage/frontend-plugin-api';
 import { NavContentBlueprint } from '@backstage/plugin-app-react';
 import { SidebarSearchModal } from '@backstage/plugin-search';
 import { NotificationsSidebarItem } from '@backstage/plugin-notifications';
+import { ApiKeysSidebarItem } from '@internal/plugin-api-keys';
+import { AdminSidebarItem } from '@internal/plugin-api-keys-admin';
 import { UserSettingsSignInAvatar } from '@backstage/plugin-user-settings';
 import { makeStyles } from '@material-ui/core/styles';
 
@@ -124,6 +126,9 @@ export const appModuleNav = createFrontendModule({
                 <SidebarDivider />
                 <SidebarScrollWrapper>
                   {nav.rest({ sortBy: 'title' })}
+                  {/* Access-gated items; each hides itself when not permitted */}
+                  <ApiKeysSidebarItem />
+                  <AdminSidebarItem />
                 </SidebarScrollWrapper>
               </SidebarGroup>
               <SidebarDivider />

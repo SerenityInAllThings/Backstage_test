@@ -179,6 +179,12 @@ backend:
     # TODO: once plugins have been migrated we can remove this, but right now it
     # is require for the backend-next to work in this repo
     dangerouslyDisableDefaultAuthPolicy: true
+    # Teaches the backend to accept tokens issued by the api-keys exchange
+    # endpoint. The signing secret must match apiKeys.token.signingSecret.
+    externalAccess:
+      - type: api-key
+        options:
+          signingSecret: dev-only-api-keys-signing-secret-change-me
 
   baseUrl: http://localhost:7007
   listen:
@@ -214,6 +220,27 @@ proxy:
 
 organization:
   name: My Company
+
+# Programmatic authentication via API key/secret pairs.
+# In production, set a strong secret (e.g. signingSecret: ${API_KEYS_SIGNING_SECRET}).
+apiKeys:
+  maxKeysPerUser: 3
+  token:
+    signingSecret: dev-only-api-keys-signing-secret-change-me
+    expiration: { hours: 1 }
+  access:
+    # Group entity refs allowed to manage API keys. Empty => everyone.
+    groups: []
+
+# Administration of API key usage.
+apiKeysAdmin:
+  access:
+    # Group entity refs allowed to view usage administration. Empty => everyone.
+    groups: []
+  usage:
+    ttl: { days: 30 }
+    cleanupFrequency: { hours: 24 }
+    maxBodyBytes: 4096
 
 # Reference documentation http://backstage.io/docs/features/techdocs/configuration
 # Note: After experimenting with basic setup, use CI/CD to generate docs

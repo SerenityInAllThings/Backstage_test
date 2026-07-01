@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: internal-plugin-api-keys-common
+  title: '@internal/plugin-api-keys-common'
+spec:
+  lifecycle: experimental
+  type: backstage-common-library
+  owner: maintainers

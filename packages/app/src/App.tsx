@@ -40,6 +40,8 @@ import {
   EntityTechdocsContent,
 } from '@backstage/plugin-techdocs';
 import appVisualizerPlugin from '@backstage/plugin-app-visualizer';
+import apiKeysPlugin from '@internal/plugin-api-keys';
+import apiKeysAdminPlugin from '@internal/plugin-api-keys-admin';
 import { convertLegacyAppRoot } from '@backstage/core-compat-api';
 import { FlatRoutes } from '@backstage/core-app-api';
 import { Route } from 'react-router';
@@ -138,6 +140,8 @@ const app = createApp({
     userSettingsPlugin,
     homePlugin,
     appVisualizerPlugin,
+    apiKeysPlugin,
+    apiKeysAdminPlugin,
     kubernetesPlugin,
     notFoundErrorPageModule,
     appModuleNav,
